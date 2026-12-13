@@ -29,3 +29,19 @@ See `docs/`: `design.md`, `user_manual.md`, `install_guide.md`.
     ./scripts/install.sh
 
 Then open http://localhost/cgi-bin/login.cgi on that machine.
+
+## Project deliverables
+
+All documents are in the [`docs/`](docs/) folder.
+
+| Deliverable | File |
+|---|---|
+| Design document | `docs/design.docx` (source: `docs/design.md`) |
+| User manual | `docs/user_manual.docx` (source: `docs/user_manual.md`) |
+| Installation guide | `docs/install_guide.docx` (source: `docs/install_guide.md`) |
+| Presentation slides | `docs/Online Retail Store Management System Operating Systems Lab.pptx` |
+| Screenshots | `docs/screens/` |
+| Source code | `common/`, `cgi/`, `sql/`, `scripts/`, `Makefile` |
+| Demo video | link in the "Demo video" section below |
+
+Course: Operating Systems Lab. Author: Abhinav Pullela (IC2025021).
