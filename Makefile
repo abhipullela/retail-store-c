@@ -1,20 +1,36 @@
+.RECIPEPREFIX = >
+
 CC      = gcc
-CFLAGS  = -Wall -Wextra -g $(shell mysql_config --cflags)
+CFLAGS  = -Wall -Wextra -g -Icommon $(shell mysql_config --cflags)
 LDLIBS  = $(shell mysql_config --libs) -lcrypt
 CGIDIR  = /usr/lib/cgi-bin
+WEBDIR  = /var/www/html/retail
 
-CGIS = hello dbtest
+COMMON_SRC = $(wildcard common/*.c)
+COMMON_OBJ = $(patsubst common/%.c,build/common/%.o,$(COMMON_SRC))
+LIB        = build/libcommon.a
+
+CGIS = hello dbtest ptest
 BINS = $(addprefix build/,$(addsuffix .cgi,$(CGIS)))
 
 all: $(BINS)
 
-build/%.cgi: cgi/%.c
-	@mkdir -p build
-	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
+build/common/%.o: common/%.c $(wildcard common/*.h)
+> @mkdir -p build/common
+> $(CC) $(CFLAGS) -c -o $@ $<
+
+$(LIB): $(COMMON_OBJ)
+> ar rcs $@ $^
+
+build/%.cgi: cgi/%.c $(LIB)
+> @mkdir -p build
+> $(CC) $(CFLAGS) -o $@ $< $(LIB) $(LDLIBS)
 
 install: all
-	sudo cp build/*.cgi $(CGIDIR)/
-	sudo chmod 755 $(CGIDIR)/*.cgi
+> sudo cp build/*.cgi $(CGIDIR)/
+> sudo chmod 755 $(CGIDIR)/*.cgi
+> sudo mkdir -p $(WEBDIR)
+> sudo cp www/* $(WEBDIR)/
 
 clean:
-	rm -rf build
+> rm -rf build
