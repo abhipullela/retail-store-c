@@ -28,6 +28,10 @@ void html_set_user(const char *name, const char *role) {
 /* extra_headers: NULL, or complete lines ending in \r\n (e.g. Set-Cookie) */
 void html_begin(const char *title, const char *extra_headers) {
     printf("Content-Type: text/html; charset=utf-8\r\n");
+    printf("X-Content-Type-Options: nosniff\r\n"
+           "X-Frame-Options: DENY\r\n"
+           "Referrer-Policy: same-origin\r\n"
+           "Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; form-action 'self'\r\n");
     if (extra_headers) printf("%s", extra_headers);
     printf("\r\n<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\">"
            "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"

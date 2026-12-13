@@ -171,6 +171,25 @@ static void handle_pay(MYSQL *c, long uid, long long oid) {
         pay_page(c, uid, oid, NULL);
         return;
     }
+    {
+        char cq[160];
+        int dup = 0;
+        snprintf(cq, sizeof cq, "SELECT COUNT(*) FROM payments WHERE order_id = %lld "
+                 "AND method = 'COD' AND status = 'PENDING'", oid);
+        if (!mysql_query(c, cq)) {
+            MYSQL_RES *cr = mysql_store_result(c);
+            if (cr) {
+                MYSQL_ROW cw = mysql_fetch_row(cr);
+                dup = cw && atoi(cw[0]) > 0;
+                mysql_free_result(cr);
+            }
+        }
+        if (dup) {
+            mysql_query(c, "ROLLBACK");
+            pay_page(c, uid, oid, "This order is already set to cash on delivery.");
+            return;
+        }
+    }
     cod = !strcmp(method, "COD");
     approved = gateway(method, digits, upi ? upi : "");
     pstatus = !approved ? "FAILED" : (cod ? "PENDING" : "SUCCESS");

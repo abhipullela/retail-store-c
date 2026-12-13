@@ -4,6 +4,7 @@
 #include <ctype.h>
 #include "config.h"
 #include "cgi.h"
+#include "log.h"
 
 static struct { char *key; char *val; } params[MAX_PARAMS];
 static int nparams = 0;
@@ -38,7 +39,24 @@ static void parse_pairs(char *buf) {
     }
 }
 
+/* Defence in depth against CSRF: browsers always send Origin on cross-site POSTs.
+   If it is present and does not match our own Host, refuse the request. */
+static void check_origin(void) {
+    const char *m = getenv("REQUEST_METHOD");
+    if (!m || strcmp(m, "POST") != 0) return;
+    const char *o = getenv("HTTP_ORIGIN"), *h = getenv("HTTP_HOST");
+    if (!o || !h) return;
+    const char *p = strstr(o, "://");
+    p = p ? p + 3 : o;
+    if (strcmp(p, h) == 0) return;
+    LOG_WARN("blocked cross-origin POST origin=%.100s", o);
+    printf("Status: 403 Forbidden\r\nContent-Type: text/plain\r\n\r\n"
+           "Cross-origin request blocked\n");
+    exit(0);
+}
+
 void cgi_init(void) {
+    check_origin();
     const char *qs = getenv("QUERY_STRING");
     if (qs && *qs) parse_pairs(strdup(qs));
 
