@@ -3,6 +3,9 @@
 #include "html.h"
 #include "log.h"
 
+static char g_name[128] = "";
+static char g_role[16]  = "";
+
 void html_escape(const char *s) {
     if (!s) return;
     for (; *s; s++) {
@@ -15,6 +18,11 @@ void html_escape(const char *s) {
             default:   fputc(*s, stdout);
         }
     }
+}
+
+void html_set_user(const char *name, const char *role) {
+    snprintf(g_name, sizeof g_name, "%s", name ? name : "");
+    snprintf(g_role, sizeof g_role, "%s", role ? role : "");
 }
 
 /* extra_headers: NULL, or complete lines ending in \r\n (e.g. Set-Cookie) */
