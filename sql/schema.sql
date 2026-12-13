@@ -72,7 +72,7 @@ CREATE TABLE payments (
     order_id   INT NOT NULL,
     method     ENUM('CARD','UPI','COD') NOT NULL,
     amount     DECIMAL(12,2) NOT NULL,
-    status     ENUM('SUCCESS','FAILED') NOT NULL,
+    status     ENUM('SUCCESS','FAILED','PENDING') NOT NULL,
     txn_ref    VARCHAR(40) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE

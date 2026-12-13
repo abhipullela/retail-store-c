@@ -20,3 +20,5 @@ nav .who { margin-left: 16px; opacity: .8; }
 form.inline { display: inline; }
 .low { color: #b00020; font-weight: bold; }
 tr.inactive { opacity: .5; }
+.qty { width: 64px; }
+.note { color: #666; font-size: .85rem; }

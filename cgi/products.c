@@ -25,6 +25,7 @@ int main(void) {
     cgi_init();
     Session s;
     auth_require(&s, NULL);
+    int can_buy = strcmp(s.role, "customer") == 0;
 
     MYSQL *c = db_connect();
     if (!c) html_fatal("Database unavailable");
@@ -34,7 +35,9 @@ int main(void) {
     long long cat = cgi_get_int("cat", 0);
 
     html_begin("Shop", NULL);
-    printf("<h2>Shop</h2><form method=\"get\" action=\"/cgi-bin/products.cgi\" class=\"toolbar\">"
+    printf("<h2>Shop</h2>");
+    if (can_buy) printf("<p><a class=\"btn\" href=\"/cgi-bin/cart.cgi\">View cart</a></p>");
+    printf("<form method=\"get\" action=\"/cgi-bin/products.cgi\" class=\"toolbar\">"
            "<input name=\"q\" placeholder=\"Search products\" value=\"");
     html_escape(q);
     printf("\"><select name=\"cat\"><option value=\"0\">All categories</option>");
@@ -72,7 +75,8 @@ int main(void) {
     out[4].buffer_type = MYSQL_TYPE_LONG;   out[4].buffer = &stock;
     mysql_stmt_bind_result(st, out);
 
-    printf("<table><tr><th>Product</th><th>Category</th><th>Price</th><th>Availability</th></tr>");
+    printf("<table><tr><th>Product</th><th>Category</th><th>Price</th><th>Availability</th>%s</tr>",
+           can_buy ? "<th></th>" : "");
     int rows = 0, rc;
     while ((rc = mysql_stmt_fetch(st)) == 0 || rc == MYSQL_DATA_TRUNCATED) {
         if (nl > sizeof name - 1)  nl = sizeof name - 1;
@@ -88,7 +92,18 @@ int main(void) {
         if (stock <= 0)      printf("<span class=\"low\">Out of stock</span>");
         else if (stock <= 5) printf("<span class=\"low\">Only %d left</span>", stock);
         else                 printf("In stock (%d)", stock);
-        printf("</td></tr>");
+        printf("</td>");
+        if (can_buy) {
+            printf("<td>");
+            if (stock > 0)
+                printf("<form class=\"inline\" method=\"post\" action=\"/cgi-bin/cart.cgi\">"
+                       "<input type=\"hidden\" name=\"action\" value=\"add\">"
+                       "<input type=\"hidden\" name=\"product\" value=\"%lld\">"
+                       "<input type=\"number\" name=\"qty\" value=\"1\" min=\"1\" max=\"%d\" class=\"qty\">"
+                       "<button>Add to cart</button></form>", id, stock > 99 ? 99 : stock);
+            printf("</td>");
+        }
+        printf("</tr>");
     }
     printf("</table>");
     if (rows == 0) printf("<p>No products found.</p>");
