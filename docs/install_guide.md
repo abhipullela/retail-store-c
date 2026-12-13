@@ -111,12 +111,20 @@ sudo mysql -e "DROP DATABASE retail; DROP USER 'retail'@'localhost';"
 | Browser downloads the CGI | `sudo a2enmod cgid` and restart Apache |
 | Logged out unexpectedly | Use `localhost` consistently (cookies are per host); sessions expire after 1 hour idle |
 
-# 8. Accessing from another device
 
-`localhost` only works on the machine running the server. To use the store from a phone or another computer on the same network:
+# 8. Running it on another computer
 
-1. On the server, run `hostname -I` and note the first address (for example `192.168.1.25`).
-2. If the firewall is active, run `sudo ufw allow 80/tcp`.
-3. On the other device, open `http://192.168.1.25/cgi-bin/login.cgi`.
+`localhost` always means the machine you are sitting at, so the store is not reachable from other devices by that address. To run it somewhere else, install it there from GitHub. The installer sets up everything and the new machine serves its own copy at its own `localhost`.
 
-Both devices must be on the same network, and the same address should be used throughout, because session cookies are per host. The connection is plain HTTP, so use this only on a trusted network.
+Requirements: Ubuntu 22.04 or 24.04 (a virtual machine or WSL2 on Windows also works), sudo access and internet access.
+
+~~~
+sudo apt update && sudo apt install -y git
+git clone https://github.com/abhipullela/retail-store-c.git
+cd retail-store-c
+./scripts/install.sh
+~~~
+
+When the script finishes, open **http://localhost/cgi-bin/login.cgi** in a browser on that machine and log in with the demo accounts from the user manual. To start again with clean sample data, run `./scripts/db_init.sh`.
+
+Windows and macOS cannot run the programs natively, because they need Linux, Apache CGI and MySQL. Use an Ubuntu virtual machine (VirtualBox) or WSL2.

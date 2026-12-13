@@ -21,3 +21,11 @@ See `docs/`: `design.md`, `user_manual.md`, `install_guide.md`.
 
 ## Tests
 `scripts/test_phase*.sh` and `scripts/test_concurrency.sh` (they reset the database).
+
+## Run it on any Ubuntu machine
+
+    git clone https://github.com/abhipullela/retail-store-c.git
+    cd retail-store-c
+    ./scripts/install.sh
+
+Then open http://localhost/cgi-bin/login.cgi on that machine.
