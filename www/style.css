@@ -22,3 +22,8 @@ form.inline { display: inline; }
 tr.inactive { opacity: .5; }
 .qty { width: 64px; }
 .note { color: #666; font-size: .85rem; }
+.tracker { list-style: none; display: flex; padding: 0; margin: 14px 0; }
+.tracker li { flex: 1; text-align: center; padding: 10px 4px; background: #e3e6ea; color: #777;
+              font-size: .9rem; border-right: 2px solid #f5f6f8; }
+.tracker li.done { background: #1b7f3b; color: #fff; }
+.tracker small { opacity: .85; }
