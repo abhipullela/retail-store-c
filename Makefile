@@ -10,7 +10,7 @@ COMMON_SRC = $(wildcard common/*.c)
 COMMON_OBJ = $(patsubst common/%.c,build/common/%.o,$(COMMON_SRC))
 LIB        = build/libcommon.a
 
-CGIS = hello dbtest ptest register login logout home admintest products admin_products cart checkout pay myorders admin_orders
+CGIS = hello dbtest ptest register login logout home admintest products admin_products cart checkout pay myorders admin_orders admin_reports
 BINS = $(addprefix build/,$(addsuffix .cgi,$(CGIS)))
 
 all: $(BINS)

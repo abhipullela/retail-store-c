@@ -21,7 +21,7 @@ int main(void) {
                "<li><a href=\"/cgi-bin/admin_products.cgi\">Manage products</a></li>"
                "<li><a href=\"/cgi-bin/admin_orders.cgi\">Manage orders</a></li>"
                "<li><a href=\"/cgi-bin/products.cgi\">View shop as customer</a></li>"
-               "</ul><p>Reports arrive in Phase 7.</p></div>");
+               "<li><a href=\"/cgi-bin/admin_reports.cgi\">Reports</a></li></ul></div>");
     else
         printf("<div class=\"card\"><h3>Customer area</h3><ul>"
                "<li><a href=\"/cgi-bin/products.cgi\">Browse products</a></li>"
