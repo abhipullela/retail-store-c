@@ -45,3 +45,22 @@ MYSQL *db_connect(void) {
 }
 
 void db_close(MYSQL *c) { if (c) mysql_close(c); }
+
+unsigned db_exec(MYSQL *c, const char *sql, MYSQL_BIND *binds) {
+    MYSQL_STMT *st = mysql_stmt_init(c);
+    if (!st) return 1;
+    unsigned e = 0;
+    if (mysql_stmt_prepare(st, sql, strlen(sql))) {
+        e = mysql_stmt_errno(st);
+        LOG_ERROR("prepare failed: %s", mysql_stmt_error(st));
+    } else if (binds && mysql_stmt_bind_param(st, binds)) {
+        e = mysql_stmt_errno(st);
+        LOG_ERROR("bind failed: %s", mysql_stmt_error(st));
+    } else if (mysql_stmt_execute(st)) {
+        e = mysql_stmt_errno(st);
+        if (e != 1062 && e != 1452)          /* duplicate / bad foreign key: expected */
+            LOG_ERROR("execute failed: %s", mysql_stmt_error(st));
+    }
+    mysql_stmt_close(st);
+    return e;
+}

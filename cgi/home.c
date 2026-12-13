@@ -17,13 +17,14 @@ int main(void) {
     printf("</b> (user id %ld).</p>", s.uid);
 
     if (strcmp(s.role, "admin") == 0)
-        printf("<div class=\"card\"><h3>Admin dashboard</h3>"
-               "<p>Products, orders and reports arrive in Phases 4 to 7.</p>"
-               "<p><a href=\"/cgi-bin/admintest.cgi\">Admin-only test page</a></p></div>");
+        printf("<div class=\"card\"><h3>Admin dashboard</h3><ul>"
+               "<li><a href=\"/cgi-bin/admin_products.cgi\">Manage products</a></li>"
+               "<li><a href=\"/cgi-bin/products.cgi\">View shop as customer</a></li>"
+               "</ul><p>Orders and reports arrive in Phases 5 to 7.</p></div>");
     else
-        printf("<div class=\"card\"><h3>Customer area</h3>"
-               "<p>Shopping arrives in Phase 4.</p>"
-               "<p><a href=\"/cgi-bin/admintest.cgi\">Try the admin page</a> (should be denied)</p></div>");
+        printf("<div class=\"card\"><h3>Customer area</h3><ul>"
+               "<li><a href=\"/cgi-bin/products.cgi\">Browse products</a></li>"
+               "</ul><p>Cart and checkout arrive in Phase 5.</p></div>");
     html_end();
     return 0;
 }

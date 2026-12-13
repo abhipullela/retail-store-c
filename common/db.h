@@ -5,6 +5,7 @@
 
 MYSQL *db_connect(void);     /* NULL on failure (already logged) */
 void   db_close(MYSQL *c);
+unsigned db_exec(MYSQL *c, const char *sql, MYSQL_BIND *binds);  /* 0 = ok, else MySQL errno */
 
 /* Bind helpers for prepared statements: fewer lines, fewer mistakes */
 static inline void db_bind_str(MYSQL_BIND *b, const char *s) {
