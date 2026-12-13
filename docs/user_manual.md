@@ -48,6 +48,8 @@ Demo payment cards: `4242 4242 4242 4242` succeeds; `4000 0000 0000 0002` is dec
 
 Choose **My orders** and click **Track**. The tracker shows Placed, Paid, Packed, Shipped and Delivered with the time of each step, plus the items and payments. Cancelled orders show a notice.
 
+![My orders list](screens/04a_orders.png)
+
 ![Order tracking](screens/05_tracking.png)
 
 # 3. Administrator guide
@@ -79,13 +81,16 @@ Cancelling returns the items to stock. Marking a cash-on-delivery order DELIVERE
 
 ![Manage orders](screens/07_admin_orders.png)
 
+
 ## 3.3 Reports
 
 **Reports** shows the summary (orders, cancelled orders, revenue, units sold, customers, low-stock count), orders by status, revenue by day and month, top 5 products, low-stock products (change the threshold and click **Apply**) and inventory value by category. **Download sales CSV** and **Download inventory CSV** open in any spreadsheet program.
 
 Revenue counts only successful payments on orders that are not cancelled.
 
-![Reports](screens/08_reports.png)
+![Reports](screens/08_reports_01.png)
+
+![Reports, continued](screens/08_reports_02.png)
 
 # 4. Messages you may see
 
@@ -97,4 +102,4 @@ Revenue counts only successful payments on orders that are not cancelled.
 | Payment declined | The (simulated) bank refused; try another method or cancel |
 | Cross-origin request blocked | A form was submitted from another website |
 
-![Access denied page](screens/09_403.png)
+![Access denied page](screens/09_403_Access_Denied.png)

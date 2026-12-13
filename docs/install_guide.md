@@ -110,3 +110,13 @@ sudo mysql -e "DROP DATABASE retail; DROP USER 'retail'@'localhost';"
 | `undefined reference` while building | `make clean && make` |
 | Browser downloads the CGI | `sudo a2enmod cgid` and restart Apache |
 | Logged out unexpectedly | Use `localhost` consistently (cookies are per host); sessions expire after 1 hour idle |
+
+# 8. Accessing from another device
+
+`localhost` only works on the machine running the server. To use the store from a phone or another computer on the same network:
+
+1. On the server, run `hostname -I` and note the first address (for example `192.168.1.25`).
+2. If the firewall is active, run `sudo ufw allow 80/tcp`.
+3. On the other device, open `http://192.168.1.25/cgi-bin/login.cgi`.
+
+Both devices must be on the same network, and the same address should be used throughout, because session cookies are per host. The connection is plain HTTP, so use this only on a trusted network.
