@@ -49,3 +49,7 @@ Course: Operating Systems Lab. Author: Abhinav Pullela (IC2025021).
 ## Demo video
 
 [Watch demo.mp4](demo.mp4) (about 12 minutes, shows registration, shopping, payment, order tracking, admin pages, reports and the concurrency test).
+
+## Demo video
+
+[Watch demo.mp4](demo.mp4) (about 7 minutes, shows registration, shopping, payment, order tracking, admin pages, reports and the concurrency test).
