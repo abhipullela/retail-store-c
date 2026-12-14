@@ -5,7 +5,7 @@ author: "Abhinav"
 
 # 1. Requirements
 
-- Ubuntu 22.04 or 24.04 (Debian-based Linux), with sudo access
+- Ubuntu 22.04 or 24.04 (other distributions are not supported), with sudo access
 - Internet access for the packages
 - About 500 MB of disk space
 
@@ -128,3 +128,18 @@ cd retail-store-c
 When the script finishes, open **http://localhost/cgi-bin/login.cgi** in a browser on that machine and log in with the demo accounts from the user manual. To start again with clean sample data, run `./scripts/db_init.sh`.
 
 Windows and macOS cannot run the programs natively, because they need Linux, Apache CGI and MySQL. Use an Ubuntu virtual machine (VirtualBox) or WSL2.
+
+# 9. Installing from the zip file
+
+~~~
+unzip IC2025021_OSLab_Project.zip
+cd IC2025021_OSLab_Project
+chmod +x scripts/*.sh
+./scripts/install.sh
+~~~
+
+The `chmod` line is needed because some zip tools drop the executable permission. The install takes a few minutes and asks for your sudo password. At the end it prints `Self-check passed: the store is running.`, and the store is at **http://localhost/cgi-bin/login.cgi**.
+
+# 10. What the installer does to your computer
+
+It installs Apache, MySQL and a C compiler, creates a database called `retail`, and copies the programs to `/usr/lib/cgi-bin/`. Running it again resets the store data. Section 6 explains how to remove everything.
