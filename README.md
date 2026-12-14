@@ -45,3 +45,7 @@ All documents are in the [`docs/`](docs/) folder.
 | Demo video | link in the "Demo video" section below |
 
 Course: Operating Systems Lab. Author: Abhinav Pullela (IC2025021).
+
+## Demo video
+
+[Watch demo.mp4](demo.mp4) (about 12 minutes, shows registration, shopping, payment, order tracking, admin pages, reports and the concurrency test).
